@@ -38,6 +38,12 @@ export type CaseStudy = {
   typeface?: { name: string; note: string };
   /** Tools yang dipakai (opsional) */
   tools?: string[];
+  /**
+   * Video khusus untuk cover halaman study case (opsional).
+   * Kalau diisi, menggantikan video/gambar project hanya di halaman ini.
+   * `aspect` = rasio kotak video, mis. "4 / 3" (default 16 / 9).
+   */
+  coverVideo?: { src: string; poster: string; aspect?: string };
   /** Key di PEOPLE — review klien diambil otomatis dari CONVERSATIONS (testimoni) */
   testimonial?: string;
   deliverables: string[];
@@ -51,6 +57,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     services: ["Product design", "UX copy", "Motion", "Development"],
     timeline: "Concept project",
     tools: ["Figma", "Next.js", "Tailwind CSS", "Motion"],
+    // Dribbble shot (scroll landing page) — 1600×1200
+    coverVideo: { src: "/assets/case-arvo.mp4", poster: "/assets/case-arvo.jpg", aspect: "4 / 3" },
     overview:
       "Arvo is a billing workspace concept for freelancers and small businesses. It turns quotes into invoices, and invoices into receipts, in one simple flow.",
     challenge:

@@ -92,17 +92,29 @@ export default function CaseStudy({ project, study, next }: Props) {
 
       {/* ---------- Cover ---------- */}
       <div className="container">
-        <div className={styles.cover}>
-          <Parallax speed={0.06} className={styles.coverParallax}>
+        {study.coverVideo ? (
+          // Video khusus study case: tampil utuh sesuai rasionya (tanpa parallax supaya tidak terpotong)
+          <div className={styles.cover} style={{ aspectRatio: study.coverVideo.aspect ?? "16 / 9" }}>
             <PixelReveal color="#0a0a0a" className={styles.fill}>
               <ProjectMedia
-                project={project}
+                project={{ ...project, video: study.coverVideo.src, image: study.coverVideo.poster }}
                 className={styles.imgCover}
-                croppedClassName={styles.imgCropped}
               />
             </PixelReveal>
-          </Parallax>
-        </div>
+          </div>
+        ) : (
+          <div className={styles.cover}>
+            <Parallax speed={0.06} className={styles.coverParallax}>
+              <PixelReveal color="#0a0a0a" className={styles.fill}>
+                <ProjectMedia
+                  project={project}
+                  className={styles.imgCover}
+                  croppedClassName={styles.imgCropped}
+                />
+              </PixelReveal>
+            </Parallax>
+          </div>
+        )}
       </div>
 
       {/* ---------- Overview ---------- */}
