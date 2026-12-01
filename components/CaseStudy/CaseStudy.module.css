@@ -75,6 +75,15 @@
   margin-bottom: 24px;
 }
 
+/* Logo / app icon project di awal hero */
+.logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 32px;
+  object-fit: cover;
+}
+
 .title {
   display: block;
   font-family: var(--font-geist);

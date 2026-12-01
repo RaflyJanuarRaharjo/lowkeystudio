@@ -8,7 +8,11 @@ import styles from "./WorkIndex.module.css";
 import ProjectMedia from "@/components/ui/ProjectMedia";
 
 const ALL = "all";
-const FILTERS = [{ id: ALL, label: "All" }, ...PORTFOLIO_CATEGORIES];
+// Kategori tanpa project tidak ditampilkan
+const FILTERS = [
+  { id: ALL, label: "All" },
+  ...PORTFOLIO_CATEGORIES.filter((c) => PROJECTS.some((p) => p.category === c.id)),
+];
 
 const countOf = (id: string) =>
   id === ALL ? PROJECTS.length : PROJECTS.filter((p) => p.category === id).length;

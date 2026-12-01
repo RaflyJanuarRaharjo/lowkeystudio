@@ -15,6 +15,8 @@ export type Project = {
   image: string;
   /** Video MP4 tanpa suara (opsional). Saran: 16:9, isi penting di tengah */
   video?: string;
+  /** Logo / app icon project (opsional) — tampil di awal hero study case & thumbnail portfolio */
+  logo?: string;
   crop?: CSSProperties;
   tagline: string;
   summary: string;
@@ -165,10 +167,18 @@ export const PROJECTS: Project[] = [
     year: 2026,
     image: asset("project-arvo.jpg"),
     video: asset("project-arvo.mp4"),
+    logo: asset("logo-arvo.png"),
     tagline: "Quotes, invoices and receipts in one flow",
     summary:
       "Arvo is a billing workspace concept for freelancers and small businesses, turning quotes into invoices and invoices into receipts in one flow.",
   },
+];
+
+/**
+ * Project lama — disembunyikan dulu (tidak tampil di website).
+ * Untuk menampilkan lagi: pindahkan objeknya ke PROJECTS di atas.
+ */
+export const ARCHIVED_PROJECTS: Project[] = [
   {
     slug: "kala-living",
     title: "Kala Living",

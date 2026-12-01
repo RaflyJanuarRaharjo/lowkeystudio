@@ -99,7 +99,7 @@ export default function Projects() {
             <div className={styles.stack}>
               {PROJECTS.map((p, i) => (
                 <div key={p.title} className={`${styles.chip} ${state(i)}`}>
-                  <img src={p.image} alt="" className={styles.chipThumb} />
+                  <img src={p.logo ?? p.image} alt="" className={styles.chipThumb} />
                   <div>
                     <p className={styles.chipTitle}>{p.tagline}</p>
                     <p className={styles.chipMeta}>

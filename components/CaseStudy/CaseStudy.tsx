@@ -54,6 +54,16 @@ export default function CaseStudy({ project, study, next }: Props) {
           </FadeIn>
 
           <div>
+            {/* Logo / app icon project (kalau ada) */}
+            {project.logo && (
+              <FadeIn>
+                <img
+                  src={project.logo}
+                  alt={`${project.title} logo`}
+                  className={styles.logo}
+                />
+              </FadeIn>
+            )}
             <p className={styles.eyebrow}>
               {project.tag} · {project.year}
             </p>
@@ -320,26 +330,28 @@ export default function CaseStudy({ project, study, next }: Props) {
         </FadeIn>
       </section>
 
-      {/* ---------- Next project ---------- */}
-      <section className={`container ${styles.nextWrap}`}>
-        <Link href={`/work/${next.slug}`} className={styles.next}>
-          <div>
-            <p className={styles.label}>Next project</p>
-            <p className={styles.nextTitle}>{next.title}</p>
-            <p className={styles.nextMeta}>
-              {next.tag} · {next.year}
-            </p>
-          </div>
-          <div className={styles.nextImage}>
-            <ProjectMedia
-              project={next}
-              alt=""
-              className={styles.imgCover}
-              croppedClassName={styles.imgCropped}
-            />
-          </div>
-        </Link>
-      </section>
+      {/* ---------- Next project (tidak tampil kalau cuma ada 1 project) ---------- */}
+      {next.slug !== project.slug && (
+        <section className={`container ${styles.nextWrap}`}>
+          <Link href={`/work/${next.slug}`} className={styles.next}>
+            <div>
+              <p className={styles.label}>Next project</p>
+              <p className={styles.nextTitle}>{next.title}</p>
+              <p className={styles.nextMeta}>
+                {next.tag} · {next.year}
+              </p>
+            </div>
+            <div className={styles.nextImage}>
+              <ProjectMedia
+                project={next}
+                alt=""
+                className={styles.imgCover}
+                croppedClassName={styles.imgCropped}
+              />
+            </div>
+          </Link>
+        </section>
+      )}
     </article>
   );
 }
