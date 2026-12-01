@@ -18,8 +18,6 @@ type Props = {
   next: Project;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 // Review klien diambil dari percakapan di section Testimoni
 function getReview(personKey?: string) {
   if (!personKey) return null;
@@ -94,10 +92,17 @@ export default function CaseStudy({ project, study, next }: Props) {
       <div className="container">
         {study.coverVideo ? (
           // Video khusus study case: tampil utuh sesuai rasionya (tanpa parallax supaya tidak terpotong)
-          <div className={styles.cover} style={{ aspectRatio: study.coverVideo.aspect ?? "16 / 9" }}>
+          <div
+            className={styles.cover}
+            style={{ aspectRatio: study.coverVideo.aspect ?? "16 / 9" }}
+          >
             <PixelReveal color="#0a0a0a" className={styles.fill}>
               <ProjectMedia
-                project={{ ...project, video: study.coverVideo.src, image: study.coverVideo.poster }}
+                project={{
+                  ...project,
+                  video: study.coverVideo.src,
+                  image: study.coverVideo.poster,
+                }}
                 className={styles.imgCover}
               />
             </PixelReveal>
@@ -117,122 +122,51 @@ export default function CaseStudy({ project, study, next }: Props) {
         )}
       </div>
 
-      {/* ---------- Overview ---------- */}
+      {/* ---------- Penjelasan case: Overview → Challenge → Outcome ---------- */}
       <section className={`container ${styles.row}`}>
-        <p className={styles.label}>Overview</p>
-        <ScrollRevealText text={study.overview} className={styles.lead} />
-      </section>
-
-      {/* ---------- Challenge & approach ---------- */}
-      <section className={`container ${styles.row}`}>
-        <p className={styles.label}>The brief</p>
-        <div className={styles.twoCol}>
-          <FadeIn>
-            <h2 className={styles.subTitle}>Challenge</h2>
-            <p className={styles.body}>{study.challenge}</p>
-          </FadeIn>
-          <FadeIn delay={150}>
-            <h2 className={styles.subTitle}>Approach</h2>
-            <p className={styles.body}>{study.approach}</p>
-          </FadeIn>
+        <h2 className={styles.label}>Overview</h2>
+        <div className={styles.story}>
+          {study.overview.map((text, i) => (
+            <FadeIn key={i} delay={i * 80}>
+              <p className={styles.storyText}>{text}</p>
+            </FadeIn>
+          ))}
+          {study.link && (
+            <FadeIn delay={200}>
+              <a
+                href={study.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.visit}
+              >
+                {study.link.label}
+              </a>
+            </FadeIn>
+          )}
         </div>
       </section>
 
-      {/* ---------- Goals ---------- */}
       <section className={`container ${styles.row}`}>
-        <p className={styles.label}>Goals</p>
-        <ol className={styles.goals}>
-          {study.goals.map((goal, i) => (
-            <FadeIn as="li" key={goal} delay={i * 100} className={styles.goal}>
-              <span className={styles.goalNum}>{pad(i + 1)}</span>
-              <span>{goal}</span>
-            </FadeIn>
-          ))}
-        </ol>
-      </section>
-
-      {/* ---------- Process ---------- */}
-      <section className={`container ${styles.row}`}>
-        <p className={styles.label}>Process</p>
-        <ol className={styles.process}>
-          {study.process.map((step, i) => (
-            <FadeIn
-              as="li"
-              key={step.title}
-              delay={i * 120}
-              className={styles.step}
-            >
-              <span className={styles.stepNum}>{pad(i + 1)}</span>
-              <h3 className={styles.stepTitle}>{step.title}</h3>
-              <p className={styles.stepText}>{step.text}</p>
-            </FadeIn>
-          ))}
-        </ol>
-      </section>
-
-      {/* ---------- Solution ---------- */}
-      <section className={`container ${styles.row}`}>
-        <p className={styles.label}>Solution</p>
-        <div className={styles.solution}>
-          {study.solution.map((item, i) => (
-            <FadeIn
-              key={item.title}
-              delay={(i % 2) * 120}
-              className={styles.feature}
-            >
-              <span className={styles.featureIcon} aria-hidden="true" />
-              <h3 className={styles.featureTitle}>{item.title}</h3>
-              <p className={styles.featureText}>{item.text}</p>
+        <h2 className={styles.label}>Challenge</h2>
+        <div className={styles.story}>
+          {study.challenge.map((text, i) => (
+            <FadeIn key={i} delay={i * 80}>
+              <p className={styles.storyText}>{text}</p>
             </FadeIn>
           ))}
         </div>
       </section>
 
-      {/* ---------- Visual system (tampil kalau diisi) ---------- */}
-      {study.palette && study.palette.length > 0 && (
-        <section className={`container ${styles.row}`}>
-          <p className={styles.label}>Visual system</p>
-          <div className={styles.visual}>
-            <div className={styles.palette}>
-              {study.palette.map((c, i) => (
-                <FadeIn key={c.hex} delay={i * 100} className={styles.swatch}>
-                  <span
-                    className={styles.swatchColor}
-                    style={{ background: c.hex }}
-                  />
-                  <span className={styles.swatchName}>{c.name}</span>
-                  <span className={styles.swatchHex}>{c.hex}</span>
-                </FadeIn>
-              ))}
-            </div>
-            {study.typeface && (
-              <FadeIn className={styles.type}>
-                <p className={styles.typeSample} aria-hidden="true">
-                  Aa
-                </p>
-                <div>
-                  <p className={styles.typeName}>{study.typeface.name}</p>
-                  <p className={styles.typeNote}>{study.typeface.note}</p>
-                </div>
-              </FadeIn>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* ---------- Tools (tampil kalau diisi) ---------- */}
-      {study.tools && study.tools.length > 0 && (
-        <section className={`container ${styles.row}`}>
-          <p className={styles.label}>Tools</p>
-          <ul className={styles.tools}>
-            {study.tools.map((t, i) => (
-              <FadeIn as="li" key={t} delay={i * 80} className={styles.tool}>
-                {t}
-              </FadeIn>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section className={`container ${styles.row}`}>
+        <h2 className={styles.label}>Outcome</h2>
+        <div className={styles.story}>
+          {study.outcome.map((text, i) => (
+            <FadeIn key={i} delay={Math.min(i, 3) * 80}>
+              <p className={styles.storyText}>{text}</p>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
 
       {/* ---------- Gallery (tampil kalau diisi) ---------- */}
       {study.gallery.length > 0 && (
@@ -314,23 +248,6 @@ export default function CaseStudy({ project, study, next }: Props) {
           </FadeIn>
         </section>
       )}
-
-      {/* ---------- Deliverables ---------- */}
-      <section className={`container ${styles.row}`}>
-        <p className={styles.label}>Deliverables</p>
-        <ul className={styles.deliverables}>
-          {study.deliverables.map((d, i) => (
-            <FadeIn
-              as="li"
-              key={d}
-              delay={i * 80}
-              className={styles.deliverable}
-            >
-              {d}
-            </FadeIn>
-          ))}
-        </ul>
-      </section>
 
       {/* ---------- CTA ---------- */}
       <section className={`container ${styles.ctaWrap}`}>
