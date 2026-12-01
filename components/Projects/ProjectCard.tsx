@@ -1,18 +1,15 @@
 import type { Project } from "@/data/content";
 import { PixelReveal } from "@/components/effects";
 import styles from "./Projects.module.css";
+import ProjectMedia from "@/components/ui/ProjectMedia";
 
-export default function ProjectCard({ title, tag, year, image, crop }: Project) {
+export default function ProjectCard(project: Project) {
+  const { title, tag, year } = project;
   return (
     <article className={styles.card}>
       <div className={styles.preview}>
         <PixelReveal color="#141414" style={{ position: "absolute", inset: 0 }}>
-          <img
-            src={image}
-            alt={title}
-            className={crop ? styles.previewCropped : styles.previewCover}
-            style={crop}
-          />
+          <ProjectMedia project={project} className={styles.previewCover} croppedClassName={styles.previewCropped} />
         </PixelReveal>
       </div>
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PORTFOLIO_CATEGORIES, PROJECTS } from "@/data/content";
 import { FadeIn, PixelReveal } from "@/components/effects";
 import styles from "./WorkIndex.module.css";
+import ProjectMedia from "@/components/ui/ProjectMedia";
 
 const ALL = "all";
 const FILTERS = [{ id: ALL, label: "All" }, ...PORTFOLIO_CATEGORIES];
@@ -88,12 +89,7 @@ export default function WorkIndex() {
             >
               <div className={styles.media}>
                 <PixelReveal color="#0a0a0a" className={styles.fill}>
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    className={p.crop ? styles.imgCropped : styles.imgCover}
-                    style={p.crop}
-                  />
+                  <ProjectMedia project={p} className={styles.imgCover} croppedClassName={styles.imgCropped} />
                 </PixelReveal>
                 <span className={styles.viewCase} aria-hidden="true">
                   View case

@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { CONVERSATIONS, PEOPLE, type Project } from "@/data/content";
 import type { CaseStudy as CaseStudyData } from "@/data/caseStudies";
-import { FadeIn, Parallax, PixelReveal, ScrambleText, ScrollRevealText } from "@/components/effects";
+import {
+  FadeIn,
+  Parallax,
+  PixelReveal,
+  ScrambleText,
+  ScrollRevealText,
+} from "@/components/effects";
 import ReadingProgress from "./ReadingProgress";
 import styles from "./CaseStudy.module.css";
+import ProjectMedia from "@/components/ui/ProjectMedia";
 
 type Props = {
   project: Project;
@@ -50,7 +57,11 @@ export default function CaseStudy({ project, study, next }: Props) {
             <p className={styles.eyebrow}>
               {project.tag} · {project.year}
             </p>
-            <ScrambleText as="h1" text={project.title} className={styles.title} />
+            <ScrambleText
+              as="h1"
+              text={project.title}
+              className={styles.title}
+            />
             <FadeIn delay={200}>
               <p className={styles.tagline}>{project.tagline}</p>
             </FadeIn>
@@ -74,11 +85,10 @@ export default function CaseStudy({ project, study, next }: Props) {
         <div className={styles.cover}>
           <Parallax speed={0.06} className={styles.coverParallax}>
             <PixelReveal color="#0a0a0a" className={styles.fill}>
-              <img
-                src={project.image}
-                alt={project.title}
-                className={project.crop ? styles.imgCropped : styles.imgCover}
-                style={project.crop}
+              <ProjectMedia
+                project={project}
+                className={styles.imgCover}
+                croppedClassName={styles.imgCropped}
               />
             </PixelReveal>
           </Parallax>
@@ -124,7 +134,12 @@ export default function CaseStudy({ project, study, next }: Props) {
         <p className={styles.label}>Process</p>
         <ol className={styles.process}>
           {study.process.map((step, i) => (
-            <FadeIn as="li" key={step.title} delay={i * 120} className={styles.step}>
+            <FadeIn
+              as="li"
+              key={step.title}
+              delay={i * 120}
+              className={styles.step}
+            >
               <span className={styles.stepNum}>{pad(i + 1)}</span>
               <h3 className={styles.stepTitle}>{step.title}</h3>
               <p className={styles.stepText}>{step.text}</p>
@@ -138,7 +153,11 @@ export default function CaseStudy({ project, study, next }: Props) {
         <p className={styles.label}>Solution</p>
         <div className={styles.solution}>
           {study.solution.map((item, i) => (
-            <FadeIn key={item.title} delay={(i % 2) * 120} className={styles.feature}>
+            <FadeIn
+              key={item.title}
+              delay={(i % 2) * 120}
+              className={styles.feature}
+            >
               <span className={styles.featureIcon} aria-hidden="true" />
               <h3 className={styles.featureTitle}>{item.title}</h3>
               <p className={styles.featureText}>{item.text}</p>
@@ -147,40 +166,68 @@ export default function CaseStudy({ project, study, next }: Props) {
         </div>
       </section>
 
-      {/* ---------- Visual system ---------- */}
-      <section className={`container ${styles.row}`}>
-        <p className={styles.label}>Visual system</p>
-        <div className={styles.visual}>
-          <div className={styles.palette}>
-            {study.palette.map((c, i) => (
-              <FadeIn key={c.hex} delay={i * 100} className={styles.swatch}>
-                <span className={styles.swatchColor} style={{ background: c.hex }} />
-                <span className={styles.swatchName}>{c.name}</span>
-                <span className={styles.swatchHex}>{c.hex}</span>
+      {/* ---------- Visual system (tampil kalau diisi) ---------- */}
+      {study.palette && study.palette.length > 0 && (
+        <section className={`container ${styles.row}`}>
+          <p className={styles.label}>Visual system</p>
+          <div className={styles.visual}>
+            <div className={styles.palette}>
+              {study.palette.map((c, i) => (
+                <FadeIn key={c.hex} delay={i * 100} className={styles.swatch}>
+                  <span
+                    className={styles.swatchColor}
+                    style={{ background: c.hex }}
+                  />
+                  <span className={styles.swatchName}>{c.name}</span>
+                  <span className={styles.swatchHex}>{c.hex}</span>
+                </FadeIn>
+              ))}
+            </div>
+            {study.typeface && (
+              <FadeIn className={styles.type}>
+                <p className={styles.typeSample} aria-hidden="true">
+                  Aa
+                </p>
+                <div>
+                  <p className={styles.typeName}>{study.typeface.name}</p>
+                  <p className={styles.typeNote}>{study.typeface.note}</p>
+                </div>
+              </FadeIn>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Tools (tampil kalau diisi) ---------- */}
+      {study.tools && study.tools.length > 0 && (
+        <section className={`container ${styles.row}`}>
+          <p className={styles.label}>Tools</p>
+          <ul className={styles.tools}>
+            {study.tools.map((t, i) => (
+              <FadeIn as="li" key={t} delay={i * 80} className={styles.tool}>
+                {t}
               </FadeIn>
             ))}
-          </div>
-          <FadeIn className={styles.type}>
-            <p className={styles.typeSample} aria-hidden="true">
-              Aa
-            </p>
-            <div>
-              <p className={styles.typeName}>{study.typeface.name}</p>
-              <p className={styles.typeNote}>{study.typeface.note}</p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+          </ul>
+        </section>
+      )}
 
       {/* ---------- Gallery (tampil kalau diisi) ---------- */}
       {study.gallery.length > 0 && (
-        <section className={`container ${styles.gallery}`} aria-label="Project images">
+        <section
+          className={`container ${styles.gallery}`}
+          aria-label="Project images"
+        >
           {study.gallery.map((img, i) => (
             <figure
               key={i}
               className={`${styles.shot} ${img.span === "full" ? styles.shotFull : styles.shotHalf}`}
             >
-              <PixelReveal color="#0a0a0a" className={styles.fill} delay={(i % 2) * 120}>
+              <PixelReveal
+                color="#0a0a0a"
+                className={styles.fill}
+                delay={(i % 2) * 120}
+              >
                 <img
                   src={img.src ?? project.image}
                   alt={img.alt}
@@ -217,18 +264,29 @@ export default function CaseStudy({ project, study, next }: Props) {
         <section className={`container ${styles.row}`}>
           <p className={styles.label}>Client words</p>
           <FadeIn as="figure" className={styles.quote}>
-            <blockquote className={styles.quoteText}>“{review.text}”</blockquote>
+            <blockquote className={styles.quoteText}>
+              “{review.text}”
+            </blockquote>
             <figcaption className={styles.quoteBy}>
               {review.person.photo ? (
-                <img src={review.person.photo} alt="" className={styles.quoteAvatar} />
+                <img
+                  src={review.person.photo}
+                  alt=""
+                  className={styles.quoteAvatar}
+                />
               ) : (
-                <span className={styles.quoteAvatar} style={{ background: review.person.color }}>
+                <span
+                  className={styles.quoteAvatar}
+                  style={{ background: review.person.color }}
+                >
                   {review.person.initial}
                 </span>
               )}
               <span>
                 <span className={styles.quoteName}>{review.person.name}</span>
-                <span className={styles.quoteRole}>{review.person.company}</span>
+                <span className={styles.quoteRole}>
+                  {review.person.company}
+                </span>
               </span>
             </figcaption>
           </FadeIn>
@@ -240,7 +298,12 @@ export default function CaseStudy({ project, study, next }: Props) {
         <p className={styles.label}>Deliverables</p>
         <ul className={styles.deliverables}>
           {study.deliverables.map((d, i) => (
-            <FadeIn as="li" key={d} delay={i * 80} className={styles.deliverable}>
+            <FadeIn
+              as="li"
+              key={d}
+              delay={i * 80}
+              className={styles.deliverable}
+            >
               {d}
             </FadeIn>
           ))}
@@ -268,11 +331,11 @@ export default function CaseStudy({ project, study, next }: Props) {
             </p>
           </div>
           <div className={styles.nextImage}>
-            <img
-              src={next.image}
+            <ProjectMedia
+              project={next}
               alt=""
-              className={next.crop ? styles.imgCropped : styles.imgCover}
-              style={next.crop}
+              className={styles.imgCover}
+              croppedClassName={styles.imgCropped}
             />
           </div>
         </Link>

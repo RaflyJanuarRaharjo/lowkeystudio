@@ -7,6 +7,7 @@ import ReadingProgress from "@/components/CaseStudy/ReadingProgress";
 // Pakai gaya dasar yang sama dengan halaman study case supaya konsisten
 import cs from "@/components/CaseStudy/CaseStudy.module.css";
 import styles from "./ServiceDetail.module.css";
+import ProjectMedia from "@/components/ui/ProjectMedia";
 
 type Service = (typeof SERVICES)[number];
 
@@ -139,12 +140,7 @@ export default function ServiceDetail({ service, index, page, next }: Props) {
               <FadeIn key={p.slug} delay={i * 120}>
                 <Link href={`/work/${p.slug}`} className={styles.card}>
                   <div className={styles.cardMedia}>
-                    <img
-                      src={p.image}
-                      alt={p.title}
-                      className={p.crop ? cs.imgCropped : cs.imgCover}
-                      style={p.crop}
-                    />
+                    <ProjectMedia project={p} className={cs.imgCover} croppedClassName={cs.imgCropped} />
                   </div>
                   <p className={styles.cardTitle}>{p.title}</p>
                   <p className={styles.cardMeta}>

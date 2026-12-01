@@ -11,7 +11,10 @@ export type Project = {
   tag: string;
   category: string;
   year: number;
+  /** Gambar project — kalau ada `video`, dipakai sebagai poster (frame sebelum video main) */
   image: string;
+  /** Video MP4 tanpa suara (opsional). Saran: 16:9, isi penting di tengah */
+  video?: string;
   crop?: CSSProperties;
   tagline: string;
   summary: string;
@@ -154,6 +157,18 @@ export const PORTFOLIO_CATEGORIES = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "arvo",
+    title: "Arvo",
+    tag: "PRODUCT",
+    category: "web",
+    year: 2026,
+    image: asset("project-arvo.jpg"),
+    video: asset("project-arvo.mp4"),
+    tagline: "Quotes, invoices and receipts in one flow",
+    summary:
+      "Arvo is a billing workspace concept for freelancers and small businesses, turning quotes into invoices and invoices into receipts in one flow.",
+  },
   {
     slug: "kala-living",
     title: "Kala Living",

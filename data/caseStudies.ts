@@ -33,9 +33,11 @@ export type CaseStudy = {
   goals: string[];
   /** Solusi / fitur kunci yang dibuat */
   solution: { title: string; text: string }[];
-  /** Sistem visual: palet warna & huruf */
-  palette: { name: string; hex: string }[];
-  typeface: { name: string; note: string };
+  /** Sistem visual: palet warna & huruf (opsional — kosong = bagian tidak tampil) */
+  palette?: { name: string; hex: string }[];
+  typeface?: { name: string; note: string };
+  /** Tools yang dipakai (opsional) */
+  tools?: string[];
   /** Key di PEOPLE — review klien diambil otomatis dari CONVERSATIONS (testimoni) */
   testimonial?: string;
   deliverables: string[];
@@ -44,6 +46,38 @@ export type CaseStudy = {
 };
 
 export const CASE_STUDIES: Record<string, CaseStudy> = {
+  arvo: {
+    client: "Self-initiated concept",
+    services: ["Product design", "UX copy", "Motion", "Development"],
+    timeline: "Concept project",
+    tools: ["Figma", "Next.js", "Tailwind CSS", "Motion"],
+    overview:
+      "Arvo is a billing workspace concept for freelancers and small businesses. It turns quotes into invoices, and invoices into receipts, in one simple flow.",
+    challenge:
+      "Freelancers and small teams often keep quotes, invoices and receipts in different places. Every step means copying the same details again, and it's easy to lose track of what has been sent or paid.",
+    approach:
+      "I designed Arvo around a single document that moves forward. A quote becomes an invoice once it's approved, and the invoice becomes a receipt once it's paid, with no retyping in between.",
+    goals: [
+      "Turn a quote into an invoice, and an invoice into a receipt, in one flow",
+      "Keep billing simple enough for freelancers without a finance team",
+      "Tell the product story clearly through copy, UI and motion",
+    ],
+    process: [
+      { title: "Concept", text: "Defined the problem, the people Arvo is for and the quote-to-receipt flow at its core." },
+      { title: "Design", text: "Designed the product end to end in Figma, from copy and UI to motion." },
+      { title: "Build", text: "Built the landing page with Next.js, Tailwind CSS and Motion." },
+    ],
+    solution: [
+      { title: "One flow", text: "Quotes, invoices and receipts live in one place and move forward step by step." },
+      { title: "No retyping", text: "Client and item details carry over from the quote to the invoice and the receipt." },
+      { title: "Clear copy", text: "Plain, friendly wording written alongside the UI, so every step is easy to follow." },
+      { title: "Motion", text: "A launch video and landing page animations that show how the flow works." },
+    ],
+    deliverables: ["Product concept", "UX copy", "UI design in Figma", "Motion & launch video", "Landing page (Next.js, Tailwind, Motion)"],
+    results: [],
+    gallery: [],
+  },
+
   "kala-living": {
     client: "Kala Living",
     services: ["Web design", "Art direction", "Development"],

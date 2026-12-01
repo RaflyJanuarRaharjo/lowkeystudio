@@ -6,6 +6,7 @@ import { PROJECTS } from "@/data/content";
 import { FadeIn, PixelReveal } from "@/components/effects";
 import ProjectCard from "./ProjectCard";
 import styles from "./Projects.module.css";
+import ProjectMedia from "@/components/ui/ProjectMedia";
 
 /**
  * Portofolio — layout & interaksi mengikuti section "Our work" di koto.com:
@@ -125,12 +126,7 @@ export default function Projects() {
               aria-label={`View case: ${p.title}`}
             >
               <PixelReveal color="#0a0a0a" className={styles.itemInner}>
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  className={p.crop ? styles.imgCropped : styles.imgCover}
-                  style={p.crop}
-                />
+                <ProjectMedia project={p} className={styles.imgCover} croppedClassName={styles.imgCropped} />
               </PixelReveal>
 
               <span className={styles.viewCase} aria-hidden="true">
